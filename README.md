@@ -23,3 +23,16 @@ SkillMe SQL Internship. A SQLite library database.
 - Member emails are UNIQUE
 - A CHECK stops a return date being earlier than the loan date
 - Run PRAGMA foreign_keys = ON; to enforce foreign keys
+
+## Week 3: Subqueries, Views and Indexes
+- Increased the data to 220 loans
+- Added queries_week3.sql with subqueries, a CTE and two views
+- The CTE is easier to read because it names the member totals before filtering them
+
+### Index result
+Query: loans filtered by member_id
+- Before the index: SCAN loans
+- After the index: SEARCH loans using idx_loans_member
+
+### When an index is not worth it
+On a very small table, such as members with 10 rows, scanning is already fast. An extra index takes up space and must be updated on every insert or change.

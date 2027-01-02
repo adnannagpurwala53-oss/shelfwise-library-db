@@ -3,9 +3,10 @@ SkillMe SQL Internship. A SQLite library database.
 
 ## Files
 - schema.sql: creates the authors, books, members and loans tables
-- seed.sql: adds 19 authors, 22 books, 10 members and 27 loans
+- seed.sql: adds 19 authors, 22 books, 10 members and 220 loans
 - queries_week1.sql: filtering and sorting queries
 - queries_week2.sql: JOIN and GROUP BY queries
+- queries_week3.sql: subqueries, a CTE, views and an index test
 - shelfwise.db: the finished database
 
 ## Run

@@ -71,3 +71,19 @@ INSERT INTO loans VALUES
 (25,20,5,'2026-12-28','2027-01-11',NULL),
 (26,9,1,'2026-11-01','2026-11-15','2026-11-12'),
 (27,10,2,'2026-11-05','2026-11-19','2026-11-18');
+
+WITH RECURSIVE n(i) AS (
+  SELECT 28
+  UNION ALL
+  SELECT i + 1 FROM n WHERE i < 220
+)
+INSERT INTO loans
+SELECT i,
+  (i * 7) % 20 + 1,
+  CASE WHEN i % 4 = 0 THEN 1
+       WHEN i % 7 = 0 THEN 2
+       ELSE i % 10 + 1 END,
+  date('2026-09-01', '+' || (i % 100) || ' days'),
+  date('2026-09-01', '+' || (i % 100 + 14) || ' days'),
+  date('2026-09-01', '+' || (i % 100 + 3 + i % 15) || ' days')
+FROM n;

@@ -14,7 +14,10 @@ ORDER BY publication_year LIMIT 5;
 SELECT title FROM books WHERE title LIKE 'The %' ORDER BY title;
 
 -- 5. Which books are by an author named Martin?
-SELECT title, author FROM books WHERE author LIKE '%Martin%';
+SELECT b.title, a.author_name
+FROM books b
+INNER JOIN authors a ON b.author_id = a.author_id
+WHERE a.author_name LIKE '%Martin%';
 
 -- 6. Which loans are not returned yet?
 SELECT * FROM loans WHERE return_date IS NULL ORDER BY due_date;
